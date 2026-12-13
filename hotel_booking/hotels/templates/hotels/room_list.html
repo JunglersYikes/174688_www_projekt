@@ -1,0 +1,49 @@
+{% extends 'hotels/base.html' %}
+
+{% block title %}
+    {% if current_hotel %}
+        {{ current_hotel.name }} – Pokoje | HotelHub
+    {% else %}
+        Oferta Pokoi Hotelowych – HotelHub
+    {% endif %}
+{% endblock %}
+
+{% block content %}
+    <h2>
+        {% if current_hotel %}
+            Pokoje w hotelu: {{ current_hotel.name }} ({{ current_hotel.city }})
+        {% else %}
+            Dostępne pokoje hotelowe
+        {% endif %}
+    </h2>
+    <p>Przeglądaj sprawdzone oferty noclegowe i wybieraj pokoje dopasowane do Twojego wyjazdu.</p>
+
+    <div class="toolbar">
+        <div class="hotel-filters">
+            <a href="{% url 'hotels:room-list' %}" class="filter-pill {% if not current_hotel %}active{% endif %}">
+                Wszystkie hotele
+            </a>
+            {% for hotel in hotels %}
+                <a href="{% url 'hotels:rooms-by-hotel' hotel.slug %}"
+                   class="filter-pill {% if current_hotel == hotel %}active{% endif %}">
+                    {{ hotel.name }} ({{ hotel.city }})
+                </a>
+            {% endfor %}
+        </div>
+
+        <form method="get" action="{% url 'hotels:room-list' %}" class="search-form">
+            <input type="text" name="q" value="{{ q|default:'' }}" placeholder="Szukaj pokoju, hotelu lub miasta...">
+            <button type="submit">Szukaj</button>
+        </form>
+    </div>
+
+    {% if rooms %}
+        <div class="room-grid">
+            {% for room in rooms %}
+                {% include 'hotels/includes/room_card.html' %}
+            {% endfor %}
+        </div>
+    {% else %}
+        <p style="margin-top: 20px;">Brak aktywnych pokoi spełniających podane kryteria.</p>
+    {% endif %}
+{% endblock %}

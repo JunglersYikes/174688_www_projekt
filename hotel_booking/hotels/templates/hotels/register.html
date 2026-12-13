@@ -1,0 +1,18 @@
+{% extends 'hotels/base.html' %}
+
+{% block title %}Rejestracja – HotelHub{% endblock %}
+
+{% block content %}
+    <div class="form-card">
+        <h1>Rejestracja konta</h1>
+        <p class="meta">Utwórz konto gościa, aby rezerwować pokoje i zarządzać pobytami.</p>
+
+        <form method="post">
+            {% csrf_token %}
+            {{ form.as_p }}
+            <button type="submit" class="btn">Utwórz konto</button>
+        </form>
+
+        <p style="margin-top: 16px;">Masz już konto? <a href="{% url 'hotels:login' %}">Zaloguj się</a>.</p>
+    </div>
+{% endblock %}

@@ -1,0 +1,55 @@
+{% extends 'hotels/base.html' %}
+
+{% block title %}Moje rezerwacje – HotelHub{% endblock %}
+
+{% block content %}
+    <h2>Moje rezerwacje</h2>
+    <p>Lista Twoich aktualnych i historycznych rezerwacji pokoi hotelowych.</p>
+
+    <div class="reservation-list">
+        {% for res in reservations %}
+            <div class="card reservation-card">
+                <div>
+                    <div class="reservation-header">
+                        <h3>
+                            <a href="{% url 'hotels:room-detail' res.room.slug %}" style="color: #0f172a; text-decoration: none;">
+                                {{ res.room.title }}
+                            </a>
+                        </h3>
+                        <span class="status-badge status-{{ res.status }}">{{ res.get_status_display }}</span>
+                    </div>
+                    <p class="meta">
+                        <strong>{{ res.room.hotel.name }}</strong> ({{ res.room.hotel.city }}) &middot; Pokój nr {{ res.room.room_number }}<br>
+                        Termin: <strong>{{ res.check_in_date|date:"d.m.Y" }} &ndash; {{ res.check_out_date|date:"d.m.Y" }}</strong>
+                        ({{ res.nights }} noce/nocy) &middot; Goście: {{ res.guests_count }}<br>
+                        Łączny koszt: <span class="price-tag">{{ res.total_price }} PLN</span><br>
+                        Kod rezerwacji: <code>{{ res.reservation_code }}</code>
+                    </p>
+                    {% if res.special_requests %}
+                        <p class="meta">Uwagi: {{ res.special_requests }}</p>
+                    {% endif %}
+                </div>
+
+                <div>
+                    {% if res.status == 'pending' or res.status == 'confirmed' %}
+                        {% if res.check_in_date > min_cancel_date %}
+                            <form method="post" action="{% url 'hotels:cancel-reservation' res.id %}">
+                                {% csrf_token %}
+                                <button type="submit" class="btn btn-danger">Anuluj rezerwację</button>
+                            </form>
+                        {% else %}
+                            <span class="meta">Anulowanie zablokowane (&lt; 24h przed pobytem)</span>
+                        {% endif %}
+                    {% endif %}
+                </div>
+            </div>
+        {% empty %}
+            <div class="card" style="margin-top: 20px;">
+                <p>Nie masz jeszcze żadnych rezerwacji.</p>
+                <div style="margin-top: 12px;">
+                    <a href="{% url 'hotels:room-list' %}" class="btn">Przeglądaj dostępne pokoje</a>
+                </div>
+            </div>
+        {% endfor %}
+    </div>
+{% endblock %}

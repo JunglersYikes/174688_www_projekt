@@ -1,0 +1,21 @@
+{% extends 'hotels/base.html' %}
+
+{% block title %}Logowanie – HotelHub{% endblock %}
+
+{% block content %}
+    <div class="form-card">
+        <h1>Logowanie</h1>
+        <p class="meta">Zaloguj się, aby rezerwować pokoje, przeglądać swoje pobyty i dodawać opinie.</p>
+
+        <form method="post">
+            {% csrf_token %}
+            {{ form.as_p }}
+            {% if next %}
+                <input type="hidden" name="next" value="{{ next }}">
+            {% endif %}
+            <button type="submit" class="btn">Zaloguj się</button>
+        </form>
+
+        <p style="margin-top: 16px;">Nie masz jeszcze konta? <a href="{% url 'hotels:register' %}">Zarejestruj się</a>.</p>
+    </div>
+{% endblock %}

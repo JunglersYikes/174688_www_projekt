@@ -1,0 +1,1980 @@
+openapi: 3.0.3
+info:
+  title: HotelHub REST API
+  version: 1.0.0
+  description: Dokumentacja interfejsu REST API systemu rezerwacji pokoi hotelowych
+    HotelHub.
+paths:
+  /api/me/:
+    get:
+      operationId: me_retrieve
+      tags:
+      - me
+      security:
+      - jwtAuth: []
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CurrentUser'
+          description: ''
+    put:
+      operationId: me_update
+      tags:
+      - me
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CurrentUser'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/CurrentUser'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/CurrentUser'
+      security:
+      - jwtAuth: []
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CurrentUser'
+          description: ''
+    patch:
+      operationId: me_partial_update
+      tags:
+      - me
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PatchedCurrentUser'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/PatchedCurrentUser'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/PatchedCurrentUser'
+      security:
+      - jwtAuth: []
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CurrentUser'
+          description: ''
+  /api/register/:
+    post:
+      operationId: register_create
+      tags:
+      - register
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/UserRegistration'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/UserRegistration'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/UserRegistration'
+        required: true
+      security:
+      - jwtAuth: []
+      - cookieAuth: []
+      - {}
+      responses:
+        '201':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/UserRegistration'
+          description: ''
+  /api/token/:
+    post:
+      operationId: token_create
+      description: |-
+        Takes a set of user credentials and returns an access and refresh JSON web
+        token pair to prove the authentication of those credentials.
+      tags:
+      - token
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/TokenObtainPair'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/TokenObtainPair'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/TokenObtainPair'
+        required: true
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/TokenObtainPair'
+          description: ''
+  /api/token/refresh/:
+    post:
+      operationId: token_refresh_create
+      description: |-
+        Takes a refresh type JSON web token and returns an access type JSON web
+        token if the refresh token is valid.
+      tags:
+      - token
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/TokenRefresh'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/TokenRefresh'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/TokenRefresh'
+        required: true
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/TokenRefresh'
+          description: ''
+  /api/token/verify/:
+    post:
+      operationId: token_verify_create
+      description: |-
+        Takes a token and indicates if it is valid.  This view provides no
+        information about a token's fitness for a particular use.
+      tags:
+      - token
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/TokenVerify'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/TokenVerify'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/TokenVerify'
+        required: true
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/TokenVerify'
+          description: ''
+  /api/v1/amenities/:
+    get:
+      operationId: v1_amenities_list
+      tags:
+      - v1
+      security:
+      - jwtAuth: []
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Amenity'
+          description: ''
+    post:
+      operationId: v1_amenities_create
+      tags:
+      - v1
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Amenity'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/Amenity'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/Amenity'
+        required: true
+      security:
+      - jwtAuth: []
+      - cookieAuth: []
+      responses:
+        '201':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Amenity'
+          description: ''
+  /api/v1/amenities/{id}/:
+    get:
+      operationId: v1_amenities_retrieve
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: A unique integer value identifying this Udogodnienie.
+        required: true
+      tags:
+      - v1
+      security:
+      - jwtAuth: []
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Amenity'
+          description: ''
+    put:
+      operationId: v1_amenities_update
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: A unique integer value identifying this Udogodnienie.
+        required: true
+      tags:
+      - v1
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Amenity'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/Amenity'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/Amenity'
+        required: true
+      security:
+      - jwtAuth: []
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Amenity'
+          description: ''
+    patch:
+      operationId: v1_amenities_partial_update
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: A unique integer value identifying this Udogodnienie.
+        required: true
+      tags:
+      - v1
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PatchedAmenity'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/PatchedAmenity'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/PatchedAmenity'
+      security:
+      - jwtAuth: []
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Amenity'
+          description: ''
+    delete:
+      operationId: v1_amenities_destroy
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: A unique integer value identifying this Udogodnienie.
+        required: true
+      tags:
+      - v1
+      security:
+      - jwtAuth: []
+      - cookieAuth: []
+      responses:
+        '204':
+          description: No response body
+  /api/v1/hotels/:
+    get:
+      operationId: v1_hotels_list
+      tags:
+      - v1
+      security:
+      - jwtAuth: []
+      - cookieAuth: []
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Hotel'
+          description: ''
+    post:
+      operationId: v1_hotels_create
+      tags:
+      - v1
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Hotel'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/Hotel'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/Hotel'
+        required: true
+      security:
+      - jwtAuth: []
+      - cookieAuth: []
+      responses:
+        '201':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Hotel'
+          description: ''
+  /api/v1/hotels/{id}/:
+    get:
+      operationId: v1_hotels_retrieve
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: A unique integer value identifying this Hotel.
+        required: true
+      tags:
+      - v1
+      security:
+      - jwtAuth: []
+      - cookieAuth: []
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Hotel'
+          description: ''
+    put:
+      operationId: v1_hotels_update
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: A unique integer value identifying this Hotel.
+        required: true
+      tags:
+      - v1
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Hotel'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/Hotel'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/Hotel'
+        required: true
+      security:
+      - jwtAuth: []
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Hotel'
+          description: ''
+    patch:
+      operationId: v1_hotels_partial_update
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: A unique integer value identifying this Hotel.
+        required: true
+      tags:
+      - v1
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PatchedHotel'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/PatchedHotel'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/PatchedHotel'
+      security:
+      - jwtAuth: []
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Hotel'
+          description: ''
+    delete:
+      operationId: v1_hotels_destroy
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: A unique integer value identifying this Hotel.
+        required: true
+      tags:
+      - v1
+      security:
+      - jwtAuth: []
+      - cookieAuth: []
+      responses:
+        '204':
+          description: No response body
+  /api/v1/hotels/{id}/rooms/:
+    get:
+      operationId: v1_hotels_rooms_list
+      summary: Lista aktywnych pokoi w hotelu
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: A unique integer value identifying this Hotel.
+        required: true
+      tags:
+      - v1
+      security:
+      - jwtAuth: []
+      - cookieAuth: []
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/RoomList'
+          description: ''
+  /api/v1/reservations/:
+    get:
+      operationId: v1_reservations_list
+      tags:
+      - v1
+      security:
+      - jwtAuth: []
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Reservation'
+          description: ''
+    post:
+      operationId: v1_reservations_create
+      tags:
+      - v1
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Reservation'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/Reservation'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/Reservation'
+        required: true
+      security:
+      - jwtAuth: []
+      - cookieAuth: []
+      responses:
+        '201':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Reservation'
+          description: ''
+  /api/v1/reservations/{id}/:
+    get:
+      operationId: v1_reservations_retrieve
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: A unique integer value identifying this Rezerwacja.
+        required: true
+      tags:
+      - v1
+      security:
+      - jwtAuth: []
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Reservation'
+          description: ''
+    put:
+      operationId: v1_reservations_update
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: A unique integer value identifying this Rezerwacja.
+        required: true
+      tags:
+      - v1
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Reservation'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/Reservation'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/Reservation'
+        required: true
+      security:
+      - jwtAuth: []
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Reservation'
+          description: ''
+    patch:
+      operationId: v1_reservations_partial_update
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: A unique integer value identifying this Rezerwacja.
+        required: true
+      tags:
+      - v1
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PatchedReservation'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/PatchedReservation'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/PatchedReservation'
+      security:
+      - jwtAuth: []
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Reservation'
+          description: ''
+    delete:
+      operationId: v1_reservations_destroy
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: A unique integer value identifying this Rezerwacja.
+        required: true
+      tags:
+      - v1
+      security:
+      - jwtAuth: []
+      - cookieAuth: []
+      responses:
+        '204':
+          description: No response body
+  /api/v1/reservations/{id}/cancel/:
+    post:
+      operationId: v1_reservations_cancel_create
+      summary: Anulowanie rezerwacji (z regułą czasową 24h)
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: A unique integer value identifying this Rezerwacja.
+        required: true
+      tags:
+      - v1
+      security:
+      - jwtAuth: []
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Reservation'
+          description: ''
+        '400':
+          description: Zbyt późne anulowanie lub zły status
+        '403':
+          description: Brak uprawnień
+  /api/v1/reservations/{id}/check_in/:
+    post:
+      operationId: v1_reservations_check_in_create
+      summary: Zameldowanie gościa w pokoju (check-in)
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: A unique integer value identifying this Rezerwacja.
+        required: true
+      tags:
+      - v1
+      security:
+      - jwtAuth: []
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Reservation'
+          description: ''
+        '400':
+          description: Nieprawidłowy status rezerwacji
+        '403':
+          description: Brak uprawnień
+  /api/v1/reviews/:
+    get:
+      operationId: v1_reviews_list
+      tags:
+      - v1
+      security:
+      - jwtAuth: []
+      - cookieAuth: []
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/RoomReview'
+          description: ''
+    post:
+      operationId: v1_reviews_create
+      tags:
+      - v1
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/RoomReview'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/RoomReview'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/RoomReview'
+        required: true
+      security:
+      - jwtAuth: []
+      - cookieAuth: []
+      responses:
+        '201':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/RoomReview'
+          description: ''
+  /api/v1/reviews/{id}/:
+    get:
+      operationId: v1_reviews_retrieve
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: A unique integer value identifying this Recenzja pokoju.
+        required: true
+      tags:
+      - v1
+      security:
+      - jwtAuth: []
+      - cookieAuth: []
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/RoomReview'
+          description: ''
+    put:
+      operationId: v1_reviews_update
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: A unique integer value identifying this Recenzja pokoju.
+        required: true
+      tags:
+      - v1
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/RoomReview'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/RoomReview'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/RoomReview'
+        required: true
+      security:
+      - jwtAuth: []
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/RoomReview'
+          description: ''
+    patch:
+      operationId: v1_reviews_partial_update
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: A unique integer value identifying this Recenzja pokoju.
+        required: true
+      tags:
+      - v1
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PatchedRoomReview'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/PatchedRoomReview'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/PatchedRoomReview'
+      security:
+      - jwtAuth: []
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/RoomReview'
+          description: ''
+    delete:
+      operationId: v1_reviews_destroy
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: A unique integer value identifying this Recenzja pokoju.
+        required: true
+      tags:
+      - v1
+      security:
+      - jwtAuth: []
+      - cookieAuth: []
+      responses:
+        '204':
+          description: No response body
+  /api/v1/rooms/:
+    get:
+      operationId: v1_rooms_list
+      tags:
+      - v1
+      security:
+      - jwtAuth: []
+      - cookieAuth: []
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/RoomList'
+          description: ''
+    post:
+      operationId: v1_rooms_create
+      tags:
+      - v1
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/RoomModel'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/RoomModel'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/RoomModel'
+        required: true
+      security:
+      - jwtAuth: []
+      - cookieAuth: []
+      responses:
+        '201':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/RoomModel'
+          description: ''
+  /api/v1/rooms/{id}/:
+    get:
+      operationId: v1_rooms_retrieve
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: A unique integer value identifying this Pokój.
+        required: true
+      tags:
+      - v1
+      security:
+      - jwtAuth: []
+      - cookieAuth: []
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/RoomModel'
+          description: ''
+    put:
+      operationId: v1_rooms_update
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: A unique integer value identifying this Pokój.
+        required: true
+      tags:
+      - v1
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/RoomModel'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/RoomModel'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/RoomModel'
+        required: true
+      security:
+      - jwtAuth: []
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/RoomModel'
+          description: ''
+    patch:
+      operationId: v1_rooms_partial_update
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: A unique integer value identifying this Pokój.
+        required: true
+      tags:
+      - v1
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PatchedRoomModel'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/PatchedRoomModel'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/PatchedRoomModel'
+      security:
+      - jwtAuth: []
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/RoomModel'
+          description: ''
+    delete:
+      operationId: v1_rooms_destroy
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: A unique integer value identifying this Pokój.
+        required: true
+      tags:
+      - v1
+      security:
+      - jwtAuth: []
+      - cookieAuth: []
+      responses:
+        '204':
+          description: No response body
+  /api/v1/rooms/{id}/toggle_active/:
+    post:
+      operationId: v1_rooms_toggle_active_create
+      summary: Przełączenie aktywności pokoju w ofercie
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: A unique integer value identifying this Pokój.
+        required: true
+      tags:
+      - v1
+      security:
+      - jwtAuth: []
+      - cookieAuth: []
+      responses:
+        '200':
+          description: Status aktywności przełączony
+        '403':
+          description: Brak uprawnień
+  /api/v1/rooms/available/:
+    get:
+      operationId: v1_rooms_available_list
+      summary: Wyszukiwanie wolnych pokoi w zadanym terminie
+      parameters:
+      - in: query
+        name: check_in
+        schema:
+          type: string
+        required: true
+      - in: query
+        name: check_out
+        schema:
+          type: string
+        required: true
+      - in: query
+        name: guests
+        schema:
+          type: integer
+      tags:
+      - v1
+      security:
+      - jwtAuth: []
+      - cookieAuth: []
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/RoomList'
+          description: ''
+        '400':
+          description: Błędny zakres lub format dat
+  /api/v1/summary/:
+    get:
+      operationId: v1_summary_retrieve
+      summary: Podsumowanie statystyk platformy HotelHub
+      tags:
+      - v1
+      security:
+      - jwtAuth: []
+      - cookieAuth: []
+      - {}
+      responses:
+        '200':
+          description: Zagregowane statystyki platformy
+components:
+  schemas:
+    Amenity:
+      type: object
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        name:
+          type: string
+          title: Nazwa udogodnienia
+          maxLength: 60
+        slug:
+          type: string
+          title: Slug udogodnienia
+          maxLength: 70
+          pattern: ^[-a-zA-Z0-9_]+$
+      required:
+      - id
+      - name
+      - slug
+    CurrentUser:
+      type: object
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        username:
+          type: string
+          readOnly: true
+          title: Nazwa użytkownika
+          description: Wymagana. 150 lub mniej znaków. Jedynie litery, cyfry i @/./+/-/_.
+        email:
+          title: Adres e-mail
+          oneOf:
+          - type: string
+            format: email
+            maxLength: 254
+          - type: string
+            maxLength: 0
+        first_name:
+          type: string
+          title: Imię
+          maxLength: 150
+        last_name:
+          type: string
+          title: Nazwisko
+          maxLength: 150
+        date_joined:
+          type: string
+          format: date-time
+          readOnly: true
+          title: Data dołączenia
+        profile:
+          $ref: '#/components/schemas/UserProfile'
+      required:
+      - date_joined
+      - id
+      - username
+    Hotel:
+      type: object
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        name:
+          type: string
+          title: Nazwa hotelu
+          maxLength: 150
+        slug:
+          type: string
+          title: Slug (URL)
+          maxLength: 170
+          pattern: ^[-a-zA-Z0-9_]+$
+        owner:
+          type: integer
+          readOnly: true
+          title: Właściciel
+        owner_username:
+          type: string
+          title: Nazwa użytkownika
+          description: Wymagana. 150 lub mniej znaków. Jedynie litery, cyfry i @/./+/-/_.
+          readOnly: true
+        city:
+          type: string
+          title: Miasto
+          maxLength: 100
+        address:
+          type: string
+          title: Adres
+          maxLength: 255
+        stars:
+          type: integer
+          maximum: 5
+          minimum: 1
+          title: Standard (gwiazdki)
+        description:
+          type: string
+          title: Opis hotelu
+        rooms_count:
+          type: integer
+          readOnly: true
+        created_at:
+          type: string
+          format: date-time
+          readOnly: true
+          title: Data utworzenia
+      required:
+      - address
+      - city
+      - created_at
+      - id
+      - name
+      - owner
+      - owner_username
+      - rooms_count
+      - slug
+    PatchedAmenity:
+      type: object
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        name:
+          type: string
+          title: Nazwa udogodnienia
+          maxLength: 60
+        slug:
+          type: string
+          title: Slug udogodnienia
+          maxLength: 70
+          pattern: ^[-a-zA-Z0-9_]+$
+    PatchedCurrentUser:
+      type: object
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        username:
+          type: string
+          readOnly: true
+          title: Nazwa użytkownika
+          description: Wymagana. 150 lub mniej znaków. Jedynie litery, cyfry i @/./+/-/_.
+        email:
+          title: Adres e-mail
+          oneOf:
+          - type: string
+            format: email
+            maxLength: 254
+          - type: string
+            maxLength: 0
+        first_name:
+          type: string
+          title: Imię
+          maxLength: 150
+        last_name:
+          type: string
+          title: Nazwisko
+          maxLength: 150
+        date_joined:
+          type: string
+          format: date-time
+          readOnly: true
+          title: Data dołączenia
+        profile:
+          $ref: '#/components/schemas/UserProfile'
+    PatchedHotel:
+      type: object
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        name:
+          type: string
+          title: Nazwa hotelu
+          maxLength: 150
+        slug:
+          type: string
+          title: Slug (URL)
+          maxLength: 170
+          pattern: ^[-a-zA-Z0-9_]+$
+        owner:
+          type: integer
+          readOnly: true
+          title: Właściciel
+        owner_username:
+          type: string
+          title: Nazwa użytkownika
+          description: Wymagana. 150 lub mniej znaków. Jedynie litery, cyfry i @/./+/-/_.
+          readOnly: true
+        city:
+          type: string
+          title: Miasto
+          maxLength: 100
+        address:
+          type: string
+          title: Adres
+          maxLength: 255
+        stars:
+          type: integer
+          maximum: 5
+          minimum: 1
+          title: Standard (gwiazdki)
+        description:
+          type: string
+          title: Opis hotelu
+        rooms_count:
+          type: integer
+          readOnly: true
+        created_at:
+          type: string
+          format: date-time
+          readOnly: true
+          title: Data utworzenia
+    PatchedReservation:
+      type: object
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        reservation_code:
+          type: string
+          format: uuid
+          readOnly: true
+          title: Kod rezerwacji (UUID)
+        room:
+          type: integer
+          title: Pokój
+        room_title:
+          type: string
+          title: Nazwa / tytuł oferty
+          readOnly: true
+        room_number:
+          type: string
+          title: Numer pokoju
+          readOnly: true
+        hotel_name:
+          type: string
+          title: Nazwa hotelu
+          readOnly: true
+        guest:
+          type: integer
+          readOnly: true
+          title: Gość
+        guest_username:
+          type: string
+          title: Nazwa użytkownika
+          description: Wymagana. 150 lub mniej znaków. Jedynie litery, cyfry i @/./+/-/_.
+          readOnly: true
+        check_in_date:
+          type: string
+          format: date
+          title: Data zameldowania
+        check_out_date:
+          type: string
+          format: date
+          title: Data wymeldowania
+        nights:
+          type: integer
+          readOnly: true
+        guests_count:
+          type: integer
+          maximum: 9223372036854775807
+          minimum: 1
+          format: int64
+          title: Liczba gości
+        total_price:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,8}(?:\.\d{0,2})?$
+          readOnly: true
+          title: Łączny koszt (PLN)
+        special_requests:
+          type: string
+          title: Życzenia specjalne
+        status:
+          allOf:
+          - $ref: '#/components/schemas/StatusEnum'
+          readOnly: true
+          title: Status rezerwacji
+        created_at:
+          type: string
+          format: date-time
+          readOnly: true
+          title: Data utworzenia
+        updated_at:
+          type: string
+          format: date-time
+          readOnly: true
+          title: Ostatnia aktualizacja
+    PatchedRoomModel:
+      type: object
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        hotel:
+          type: integer
+        hotel_name:
+          type: string
+          title: Nazwa hotelu
+          readOnly: true
+        hotel_city:
+          type: string
+          title: Miasto
+          readOnly: true
+        owner:
+          type: integer
+          readOnly: true
+          title: Zarządca pokoju
+        owner_username:
+          type: string
+          title: Nazwa użytkownika
+          description: Wymagana. 150 lub mniej znaków. Jedynie litery, cyfry i @/./+/-/_.
+          readOnly: true
+        room_number:
+          type: string
+          title: Numer pokoju
+          maxLength: 20
+        title:
+          type: string
+          title: Nazwa / tytuł oferty
+          maxLength: 200
+        slug:
+          type: string
+          title: Slug (URL)
+          maxLength: 220
+          pattern: ^[-a-zA-Z0-9_]+$
+        room_type:
+          allOf:
+          - $ref: '#/components/schemas/RoomTypeEnum'
+          title: Typ pokoju
+        amenities_details:
+          type: array
+          items:
+            $ref: '#/components/schemas/Amenity'
+          readOnly: true
+        amenity_ids:
+          type: array
+          items:
+            type: integer
+            writeOnly: true
+          writeOnly: true
+        description:
+          type: string
+          title: Szczegółowy opis
+        floor:
+          type: integer
+          maximum: 100
+          minimum: 0
+          title: Piętro
+        area_sqm:
+          type: integer
+          maximum: 9223372036854775807
+          minimum: 8
+          format: int64
+          title: Powierzchnia (m²)
+        max_guests:
+          type: integer
+          maximum: 12
+          minimum: 1
+          title: Maksymalna liczba gości
+        price_per_night:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,6}(?:\.\d{0,2})?$
+          title: Cena za noc (PLN)
+        is_luxury:
+          type: boolean
+          readOnly: true
+        price_per_guest:
+          type: number
+          format: double
+          readOnly: true
+        is_active:
+          type: boolean
+          title: Aktywny w ofercie
+        created_at:
+          type: string
+          format: date-time
+          readOnly: true
+          title: Data dodania
+        updated_at:
+          type: string
+          format: date-time
+          readOnly: true
+          title: Ostatnia aktualizacja
+    PatchedRoomReview:
+      type: object
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        room:
+          type: integer
+          title: Pokój
+        room_title:
+          type: string
+          title: Nazwa / tytuł oferty
+          readOnly: true
+        hotel_name:
+          type: string
+          title: Nazwa hotelu
+          readOnly: true
+        user_username:
+          type: string
+          title: Nazwa użytkownika
+          description: Wymagana. 150 lub mniej znaków. Jedynie litery, cyfry i @/./+/-/_.
+          readOnly: true
+        rating:
+          type: integer
+          maximum: 5
+          minimum: 1
+          title: Ocena (1-5)
+        comment:
+          type: string
+          title: Treść opinii
+        created_at:
+          type: string
+          format: date-time
+          readOnly: true
+          title: Data dodania
+        updated_at:
+          type: string
+          format: date-time
+          readOnly: true
+          title: Data edycji
+    Reservation:
+      type: object
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        reservation_code:
+          type: string
+          format: uuid
+          readOnly: true
+          title: Kod rezerwacji (UUID)
+        room:
+          type: integer
+          title: Pokój
+        room_title:
+          type: string
+          title: Nazwa / tytuł oferty
+          readOnly: true
+        room_number:
+          type: string
+          title: Numer pokoju
+          readOnly: true
+        hotel_name:
+          type: string
+          title: Nazwa hotelu
+          readOnly: true
+        guest:
+          type: integer
+          readOnly: true
+          title: Gość
+        guest_username:
+          type: string
+          title: Nazwa użytkownika
+          description: Wymagana. 150 lub mniej znaków. Jedynie litery, cyfry i @/./+/-/_.
+          readOnly: true
+        check_in_date:
+          type: string
+          format: date
+          title: Data zameldowania
+        check_out_date:
+          type: string
+          format: date
+          title: Data wymeldowania
+        nights:
+          type: integer
+          readOnly: true
+        guests_count:
+          type: integer
+          maximum: 9223372036854775807
+          minimum: 1
+          format: int64
+          title: Liczba gości
+        total_price:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,8}(?:\.\d{0,2})?$
+          readOnly: true
+          title: Łączny koszt (PLN)
+        special_requests:
+          type: string
+          title: Życzenia specjalne
+        status:
+          allOf:
+          - $ref: '#/components/schemas/StatusEnum'
+          readOnly: true
+          title: Status rezerwacji
+        created_at:
+          type: string
+          format: date-time
+          readOnly: true
+          title: Data utworzenia
+        updated_at:
+          type: string
+          format: date-time
+          readOnly: true
+          title: Ostatnia aktualizacja
+      required:
+      - check_in_date
+      - check_out_date
+      - created_at
+      - guest
+      - guest_username
+      - hotel_name
+      - id
+      - nights
+      - reservation_code
+      - room
+      - room_number
+      - room_title
+      - status
+      - total_price
+      - updated_at
+    RoomList:
+      type: object
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        title:
+          type: string
+          title: Nazwa / tytuł oferty
+          maxLength: 200
+        slug:
+          type: string
+          title: Slug (URL)
+          maxLength: 220
+          pattern: ^[-a-zA-Z0-9_]+$
+        room_number:
+          type: string
+          title: Numer pokoju
+          maxLength: 20
+        room_type:
+          allOf:
+          - $ref: '#/components/schemas/RoomTypeEnum'
+          title: Typ pokoju
+        hotel:
+          type: integer
+        hotel_name:
+          type: string
+          title: Nazwa hotelu
+          readOnly: true
+        hotel_city:
+          type: string
+          title: Miasto
+          readOnly: true
+        owner_username:
+          type: string
+          title: Nazwa użytkownika
+          description: Wymagana. 150 lub mniej znaków. Jedynie litery, cyfry i @/./+/-/_.
+          readOnly: true
+        max_guests:
+          type: integer
+          maximum: 12
+          minimum: 1
+          title: Maksymalna liczba gości
+        area_sqm:
+          type: integer
+          maximum: 9223372036854775807
+          minimum: 8
+          format: int64
+          title: Powierzchnia (m²)
+        price_per_night:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,6}(?:\.\d{0,2})?$
+          title: Cena za noc (PLN)
+        is_luxury:
+          type: boolean
+          readOnly: true
+        short_description:
+          type: string
+          readOnly: true
+        amenities_count:
+          type: integer
+          readOnly: true
+        is_active:
+          type: boolean
+          title: Aktywny w ofercie
+      required:
+      - amenities_count
+      - hotel
+      - hotel_city
+      - hotel_name
+      - id
+      - is_luxury
+      - owner_username
+      - price_per_night
+      - room_number
+      - short_description
+      - slug
+      - title
+    RoomModel:
+      type: object
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        hotel:
+          type: integer
+        hotel_name:
+          type: string
+          title: Nazwa hotelu
+          readOnly: true
+        hotel_city:
+          type: string
+          title: Miasto
+          readOnly: true
+        owner:
+          type: integer
+          readOnly: true
+          title: Zarządca pokoju
+        owner_username:
+          type: string
+          title: Nazwa użytkownika
+          description: Wymagana. 150 lub mniej znaków. Jedynie litery, cyfry i @/./+/-/_.
+          readOnly: true
+        room_number:
+          type: string
+          title: Numer pokoju
+          maxLength: 20
+        title:
+          type: string
+          title: Nazwa / tytuł oferty
+          maxLength: 200
+        slug:
+          type: string
+          title: Slug (URL)
+          maxLength: 220
+          pattern: ^[-a-zA-Z0-9_]+$
+        room_type:
+          allOf:
+          - $ref: '#/components/schemas/RoomTypeEnum'
+          title: Typ pokoju
+        amenities_details:
+          type: array
+          items:
+            $ref: '#/components/schemas/Amenity'
+          readOnly: true
+        amenity_ids:
+          type: array
+          items:
+            type: integer
+            writeOnly: true
+          writeOnly: true
+        description:
+          type: string
+          title: Szczegółowy opis
+        floor:
+          type: integer
+          maximum: 100
+          minimum: 0
+          title: Piętro
+        area_sqm:
+          type: integer
+          maximum: 9223372036854775807
+          minimum: 8
+          format: int64
+          title: Powierzchnia (m²)
+        max_guests:
+          type: integer
+          maximum: 12
+          minimum: 1
+          title: Maksymalna liczba gości
+        price_per_night:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,6}(?:\.\d{0,2})?$
+          title: Cena za noc (PLN)
+        is_luxury:
+          type: boolean
+          readOnly: true
+        price_per_guest:
+          type: number
+          format: double
+          readOnly: true
+        is_active:
+          type: boolean
+          title: Aktywny w ofercie
+        created_at:
+          type: string
+          format: date-time
+          readOnly: true
+          title: Data dodania
+        updated_at:
+          type: string
+          format: date-time
+          readOnly: true
+          title: Ostatnia aktualizacja
+      required:
+      - amenities_details
+      - created_at
+      - description
+      - hotel
+      - hotel_city
+      - hotel_name
+      - id
+      - is_luxury
+      - owner
+      - owner_username
+      - price_per_guest
+      - price_per_night
+      - room_number
+      - slug
+      - title
+      - updated_at
+    RoomReview:
+      type: object
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        room:
+          type: integer
+          title: Pokój
+        room_title:
+          type: string
+          title: Nazwa / tytuł oferty
+          readOnly: true
+        hotel_name:
+          type: string
+          title: Nazwa hotelu
+          readOnly: true
+        user_username:
+          type: string
+          title: Nazwa użytkownika
+          description: Wymagana. 150 lub mniej znaków. Jedynie litery, cyfry i @/./+/-/_.
+          readOnly: true
+        rating:
+          type: integer
+          maximum: 5
+          minimum: 1
+          title: Ocena (1-5)
+        comment:
+          type: string
+          title: Treść opinii
+        created_at:
+          type: string
+          format: date-time
+          readOnly: true
+          title: Data dodania
+        updated_at:
+          type: string
+          format: date-time
+          readOnly: true
+          title: Data edycji
+      required:
+      - comment
+      - created_at
+      - hotel_name
+      - id
+      - rating
+      - room
+      - room_title
+      - updated_at
+      - user_username
+    RoomTypeEnum:
+      enum:
+      - single
+      - double
+      - twin
+      - suite
+      - deluxe
+      type: string
+      description: |-
+        * `single` - Jednoosobowy
+        * `double` - Dwuosobowy
+        * `twin` - Dwuosobowy Twin
+        * `suite` - Apartament
+        * `deluxe` - Deluxe
+    StatusEnum:
+      enum:
+      - pending
+      - confirmed
+      - checked_in
+      - checked_out
+      - cancelled
+      type: string
+      description: |-
+        * `pending` - Oczekująca
+        * `confirmed` - Potwierdzona
+        * `checked_in` - Zameldowany
+        * `checked_out` - Wymeldowany
+        * `cancelled` - Anulowana
+    TokenObtainPair:
+      type: object
+      properties:
+        username:
+          type: string
+          writeOnly: true
+        password:
+          type: string
+          writeOnly: true
+        access:
+          type: string
+          readOnly: true
+        refresh:
+          type: string
+          readOnly: true
+      required:
+      - access
+      - password
+      - refresh
+      - username
+    TokenRefresh:
+      type: object
+      properties:
+        access:
+          type: string
+          readOnly: true
+        refresh:
+          type: string
+      required:
+      - access
+      - refresh
+    TokenVerify:
+      type: object
+      properties:
+        token:
+          type: string
+          writeOnly: true
+      required:
+      - token
+    UserProfile:
+      type: object
+      properties:
+        phone_number:
+          type: string
+          title: Telefon
+          maxLength: 20
+        company_name:
+          type: string
+          title: Nazwa firmy / sieci hotelowej
+          maxLength: 150
+        bio:
+          type: string
+          title: Informacje o profilu
+        loyalty_points:
+          type: integer
+          readOnly: true
+          title: Punkty lojalnościowe
+        is_verified_host:
+          type: boolean
+          readOnly: true
+          title: Zweryfikowany gospodarz
+      required:
+      - is_verified_host
+      - loyalty_points
+    UserRegistration:
+      type: object
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        username:
+          type: string
+          title: Nazwa użytkownika
+          description: Wymagana. 150 lub mniej znaków. Jedynie litery, cyfry i @/./+/-/_.
+          pattern: ^[\w.@+-]+$
+          maxLength: 150
+        email:
+          title: Adres e-mail
+          oneOf:
+          - type: string
+            format: email
+            maxLength: 254
+          - type: string
+            maxLength: 0
+        first_name:
+          type: string
+          title: Imię
+          maxLength: 150
+        last_name:
+          type: string
+          title: Nazwisko
+          maxLength: 150
+        password:
+          type: string
+          writeOnly: true
+        password_confirm:
+          type: string
+          writeOnly: true
+        phone_number:
+          type: string
+          writeOnly: true
+        company_name:
+          type: string
+          writeOnly: true
+      required:
+      - id
+      - password
+      - password_confirm
+      - username
+  securitySchemes:
+    cookieAuth:
+      type: apiKey
+      in: cookie
+      name: sessionid
+    jwtAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT

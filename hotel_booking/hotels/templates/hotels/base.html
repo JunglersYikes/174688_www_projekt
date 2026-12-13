@@ -1,0 +1,51 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}HotelHub – Rezerwacja Pokoi Hotelowych{% endblock %}</title>
+    <link rel="stylesheet" href="{% static 'hotels/css/style.css' %}">
+</head>
+<body>
+    <header class="navbar">
+        <div class="container">
+            <h1 class="logo"><a href="{% url 'hotels:room-list' %}">Hotel<span>Hub</span></a></h1>
+            <nav>
+                <a href="{% url 'hotels:room-list' %}">Pokoje</a>
+                {% if user.is_authenticated %}
+                    <a href="{% url 'hotels:my-reservations' %}">Moje rezerwacje</a>
+                    <form method="post" action="{% url 'hotels:logout' %}" class="nav-logout-form">
+                        {% csrf_token %}
+                        <button type="submit" class="nav-logout">Wyloguj ({{ user.username }})</button>
+                    </form>
+                {% else %}
+                    <a href="{% url 'hotels:login' %}">Zaloguj się</a>
+                    <a href="{% url 'hotels:register' %}">Rejestracja</a>
+                {% endif %}
+                <a href="/api/docs/" target="_blank">Swagger API</a>
+                <a href="/api/v1/" target="_blank">REST API</a>
+                <a href="/admin/" target="_blank">Panel Admina</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container">
+        {% if messages %}
+            {% for message in messages %}
+                <div class="alert {% if 'error' in message.tags %}alert-error{% else %}alert-success{% endif %}">
+                    {{ message }}
+                </div>
+            {% endfor %}
+        {% endif %}
+        {% block content %}
+        {% endblock %}
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2026 HotelHub – System Rezerwacji Pokoi Hotelowych (Django 6.1 + DRF).</p>
+        </div>
+    </footer>
+</body>
+</html>

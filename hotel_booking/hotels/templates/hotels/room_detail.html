@@ -1,0 +1,141 @@
+{% extends 'hotels/base.html' %}
+
+{% block title %}{{ room.title }} – HotelHub{% endblock %}
+
+{% block content %}
+    <div class="detail-view">
+        <a href="{% url 'hotels:room-list' %}" style="color: #0284c7; text-decoration: none;">&larr; Wróć do listy pokoi</a>
+        <h1>{{ room.title }}</h1>
+        <span class="badge">{{ room.get_room_type_display }}</span>
+
+        <div class="meta" style="margin-top: 16px; font-size: 1rem;">
+            <p><strong>Hotel:</strong> {{ room.hotel.name }} ({{ room.hotel.city }}, {{ room.hotel.address }}, {{ room.hotel.stars }}*)</p>
+            <p><strong>Numer pokoju:</strong> {{ room.room_number }} (piętro {{ room.floor }})</p>
+            <p><strong>Powierzchnia:</strong> {{ room.area_sqm }} m&sup2;</p>
+            <p><strong>Maksymalna liczba gości:</strong> {{ room.max_guests }}</p>
+            <p><strong>Cena za noc:</strong> <span class="price-tag">{{ room.price_per_night }} PLN</span></p>
+            <p><strong>Opiekun oferty:</strong> {{ room.owner.get_full_name|default:room.owner.username }}</p>
+        </div>
+
+        <h3>Opis pokoju</h3>
+        <p style="white-space: pre-line; margin-top: 8px;">{{ room.description }}</p>
+
+        <h3 style="margin-top: 22px;">Udogodnienia</h3>
+        <div style="margin-top: 8px;">
+            {% for amenity in room.amenities.all %}
+                <span class="badge badge-amenity">{{ amenity.name }}</span>
+            {% empty %}
+                <p>Brak przypisanych udogodnień.</p>
+            {% endfor %}
+        </div>
+
+        <div class="booking-box" id="booking-box" data-price="{{ room.price_per_night|stringformat:'s' }}">
+            <h3>Zarezerwuj ten pokój</h3>
+            {% if user.is_authenticated %}
+                <form method="post" action="{% url 'hotels:book-room' room.slug %}">
+                    {% csrf_token %}
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="id_check_in_date">Data zameldowania</label>
+                            <input id="id_check_in_date" type="date" name="check_in_date" min="{{ today|date:'Y-m-d' }}" value="{{ today|date:'Y-m-d' }}" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="id_check_out_date">Data wymeldowania</label>
+                            <input id="id_check_out_date" type="date" name="check_out_date" min="{{ tomorrow|date:'Y-m-d' }}" value="{{ tomorrow|date:'Y-m-d' }}" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="id_guests_count">Liczba gości (maks. {{ room.max_guests }})</label>
+                            <input id="id_guests_count" type="number" name="guests_count" min="1" max="{{ room.max_guests }}" value="1" required>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="id_special_requests">Życzenia specjalne (opcjonalnie)</label>
+                        <textarea id="id_special_requests" name="special_requests" rows="2" placeholder="Np. późniejszy przyjazd, pokój z dala od windy..."></textarea>
+                    </div>
+                    <p id="booking-summary" class="meta" style="margin-top: 8px;"></p>
+                    <button type="submit" class="btn">Zarezerwuj pokój</button>
+                </form>
+            {% else %}
+                <p style="margin-top: 8px;">
+                    <a href="{% url 'hotels:login' %}?next={{ request.path }}">Zaloguj się</a> lub
+                    <a href="{% url 'hotels:register' %}">zarejestruj się</a>, aby zarezerwować ten pokój.
+                </p>
+            {% endif %}
+        </div>
+
+        <h3 style="margin-top: 26px;">Opinie gości</h3>
+        {% for review in reviews %}
+            <div class="review-box">
+                <strong>{{ review.user.username }}</strong> &ndash; ocena {{ review.rating }}/5
+                <p style="margin-top: 4px;">{{ review.comment }}</p>
+            </div>
+        {% empty %}
+            <p style="margin-top: 8px;">Ten pokój nie ma jeszcze recenzji.</p>
+        {% endfor %}
+
+        {% if can_review %}
+            <div class="booking-box" style="margin-top: 20px;">
+                <h4>Dodaj swoją opinię</h4>
+                <form method="post" action="{% url 'hotels:add-review' room.slug %}">
+                    {% csrf_token %}
+                    <div class="form-group">
+                        <label for="id_rating">Ocena</label>
+                        <select id="id_rating" name="rating" required>
+                            <option value="5">5 / 5 – Znakomity</option>
+                            <option value="4">4 / 5 – Bardzo dobry</option>
+                            <option value="3">3 / 5 – Dobry</option>
+                            <option value="2">2 / 5 – Przeciętny</option>
+                            <option value="1">1 / 5 – Słaby</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="id_comment">Komentarz</label>
+                        <textarea id="id_comment" name="comment" rows="3" required placeholder="Podziel się wrażeniami z pobytu..."></textarea>
+                    </div>
+                    <button type="submit" class="btn">Dodaj opinię</button>
+                </form>
+            </div>
+        {% elif already_reviewed %}
+            <p class="meta" style="margin-top: 12px;">Dziękujemy — dodałeś już opinię dla tego pokoju.</p>
+        {% elif user.is_authenticated %}
+            <p class="meta" style="margin-top: 12px;">Opinię mogą dodać goście posiadający potwierdzoną lub zrealizowaną rezerwację tego pokoju.</p>
+        {% else %}
+            <p class="meta" style="margin-top: 12px;"><a href="{% url 'hotels:login' %}?next={{ request.path }}">Zaloguj się</a>, aby ocenić pokój po dokonaniu rezerwacji.</p>
+        {% endif %}
+    </div>
+
+    <section style="margin-top: 32px;">
+        <h3>Inne pokoje w hotelu {{ room.hotel.name }}</h3>
+        <div class="room-grid">
+            {% for rel_room in related_rooms %}
+                {% include 'hotels/includes/room_card.html' with room=rel_room %}
+            {% empty %}
+                <p style="margin-top: 10px;">Brak innych aktywnych pokoi w tym hotelu.</p>
+            {% endfor %}
+        </div>
+    </section>
+
+    <script>
+        (function () {
+            const box = document.getElementById("booking-box");
+            const checkIn = document.getElementById("id_check_in_date");
+            const checkOut = document.getElementById("id_check_out_date");
+            const summary = document.getElementById("booking-summary");
+            if (!box || !checkIn || !checkOut || !summary) return;
+            const price = parseFloat(box.dataset.price.replace(",", "."));
+            function updateSummary() {
+                const start = new Date(checkIn.value);
+                const end = new Date(checkOut.value);
+                const nights = Math.round((end - start) / 86400000);
+                if (nights > 0 && !isNaN(price)) {
+                    summary.innerHTML = "Długość pobytu: <strong>" + nights + "</strong> noce/nocy &middot; Szacowany koszt: <strong>" + (nights * price).toFixed(2) + " PLN</strong>";
+                } else {
+                    summary.textContent = "Wybierz poprawny przedział dat (wymeldowanie po zameldowaniu).";
+                }
+            }
+            checkIn.addEventListener("change", updateSummary);
+            checkOut.addEventListener("change", updateSummary);
+            updateSummary();
+        })();
+    </script>
+{% endblock %}

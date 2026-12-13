@@ -1,0 +1,15 @@
+<div class="card">
+    <div>
+        <span class="badge">{{ room.get_room_type_display }}</span>
+        <h2>{{ room.title }}</h2>
+        <p class="meta">
+            <strong>{{ room.hotel.name }}</strong> ({{ room.hotel.city }}, {{ room.hotel.stars }}*)<br>
+            Pokój nr {{ room.room_number }} &middot; Piętro {{ room.floor }} &middot; {{ room.area_sqm }} m&sup2; &middot; Maks. {{ room.max_guests }} os.<br>
+            <span class="price-tag">{{ room.price_per_night }} PLN / noc</span>
+        </p>
+        <p>{{ room.description|truncatewords:20 }}</p>
+    </div>
+    <div style="margin-top: 15px;">
+        <a href="{% url 'hotels:room-detail' room.slug %}" class="btn">Zobacz szczegóły</a>
+    </div>
+</div>
